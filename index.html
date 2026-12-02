@@ -4,232 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>青蘋果樂園音樂劇</title>
-
-  <!-- 引入 Firebase 雲端資料庫 SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
   <style>
     :root {
-      --border-color: #233b24;
-      --girl-pink: #fce4ec;
-      --girl-pink-border: #f48fb1;
-      --girl-text: #ad1457;
-      --boy-blue: #e1f5fe;
-      --boy-blue-border: #81d4fa;
-      --boy-text: #0277bd;
+      --border: #233b24;
+      --girl-bg: #fce4ec; --girl-bd: #f48fb1; --girl-tx: #ad1457;
+      --boy-bg: #e1f5fe;  --boy-bd: #81d4fa;  --boy-tx: #0277bd;
       --shadow: 2px 3px 0px rgba(24, 48, 26, 0.75);
-      --moss-mid: #558b2f;
     }
-
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 8px;
-      color: #263238;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-      min-height: 100vh;
-      /* Pikmin 質感森林背景 */
+      margin: 0 auto; padding: 8px; max-width: 480px; min-height: 100vh; color: #263238;
       background-color: #3a6b35;
       background-image:
-        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 205, 0.34) 0%, transparent 48%),
-        radial-gradient(ellipse at 82% 28%, rgba(220, 248, 175, 0.28) 0%, transparent 45%),
-        radial-gradient(ellipse at 30% 68%, rgba(255, 248, 196, 0.24) 0%, transparent 50%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none'%3E%3Ccircle cx='32' cy='38' r='22' fill='%234d8542' fill-opacity='0.45'/%3E%3Ccircle cx='124' cy='112' r='26' fill='%232c5729' fill-opacity='0.45'/%3E%3Cpath d='M28 52 Q28 38 35 32' stroke='%239ccc65' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M35 32 C43 27 48 33 41 38 C37 41 34 36 35 32 Z' fill='%23aed581'/%3E%3Cpath d='M32 37 C24 33 21 39 27 42 C31 44 33 40 32 37 Z' fill='%238bc34a'/%3E%3Cg transform='translate(116,36)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(44,118) scale(0.85)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='0' cy='0' r='3.4' fill='%23ff8f00'/%3E%3C/g%3E%3Cg transform='translate(122,114)'%3E%3Ccircle cx='0' cy='-5' r='4.2' fill='%237cb342'/%3E%3Ccircle cx='-4.5' cy='3' r='4.2' fill='%23689f38'/%3E%3Ccircle cx='4.5' cy='3' r='4.2' fill='%238bc34a'/%3E%3C/g%3E%3Ccircle cx='82' cy='82' r='4' fill='%23ffd54f' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(165deg, #4f8a42 0%, #376832 48%, #284e26 100%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 160px 160px, 100% 100%;
+        radial-gradient(ellipse at 20% 15%, rgba(255,250,205,.32) 0%, transparent 48%),
+        radial-gradient(ellipse at 80% 30%, rgba(220,248,175,.26) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='30' cy='34' r='20' fill='%234d8542' fill-opacity='.45'/%3E%3Ccircle cx='110' cy='102' r='22' fill='%232c5729' fill-opacity='.45'/%3E%3Cpath d='M26 48 Q26 35 33 29' stroke='%239ccc65' stroke-width='2' fill='none'/%3E%3Cpath d='M33 29 C40 25 44 30 38 35 C34 37 32 33 33 29Z' fill='%23aed581'/%3E%3Cg transform='translate(102,32)'%3E%3Ccircle cy='-6' r='4' fill='%23fff'/%3E%3Ccircle cx='5.7' cy='-1.8' r='4' fill='%23fff'/%3E%3Ccircle cx='3.5' cy='4.8' r='4' fill='%23fff'/%3E%3Ccircle cx='-3.5' cy='4.8' r='4' fill='%23fff'/%3E%3Ccircle cx='-5.7' cy='-1.8' r='4' fill='%23fff'/%3E%3Ccircle r='3' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(38,104) scale(.85)'%3E%3Ccircle cy='-6' r='4' fill='%23fff59d'/%3E%3Ccircle cx='5.7' cy='-1.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='3.5' cy='4.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='-3.5' cy='4.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='-5.7' cy='-1.8' r='4' fill='%23fff59d'/%3E%3Ccircle r='3' fill='%23ff8f00'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(165deg, #4f8a42 0%, #376832 50%, #284e26 100%);
       background-attachment: fixed;
     }
-
     header {
-      background: linear-gradient(135deg, #7cb342 0%, #558b2f 65%, #33691e 100%);
-      border: 2px solid var(--border-color);
-      box-shadow: var(--shadow);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      background: linear-gradient(135deg, #7cb342, #558b2f 65%, #33691e);
+      border: 2px solid var(--border); box-shadow: var(--shadow); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.3;
-      color: #fff;
-      letter-spacing: 0.5px;
-      text-shadow: 1.5px 1.5px 0px var(--border-color);
-    }
-
-    .auth-panel {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .status-text {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: #1b5e20;
-      background: rgba(255, 255, 255, 0.94);
-      padding: 3px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(35, 59, 36, 0.25);
-      white-space: nowrap;
-    }
-
-    .btn {
-      background: #ffca28;
-      color: #263238;
-      border: 2px solid var(--border-color);
-      box-shadow: 2px 2px 0px var(--border-color);
-      padding: 4px 10px;
-      border-radius: 16px;
-      font-weight: bold;
-      font-size: 0.72rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .section-box {
-      background: rgba(252, 255, 248, 0.94);
-      border: 2px solid var(--border-color);
-      box-shadow: var(--shadow);
-      border-radius: 14px;
-      padding: 9px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-weight: bold;
-      font-size: 0.88rem;
-      color: #1b431e;
-      margin-bottom: 7px;
-      border-bottom: 2px dashed #b7d3a8;
-      padding-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .count-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #33691e;
-      background: #e8f5e9;
-      border: 1px solid #a5d6a7;
-      padding: 1px 7px;
-      border-radius: 10px;
-    }
-
-    /* ===== 待分派學員區 ===== */
-    .bench-area {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-      gap: 5px;
-      min-height: 62px;
-      max-height: 230px;
-      overflow-y: auto;
-      padding: 6px;
-      background: rgba(241, 248, 233, 0.75);
-      border: 1.5px dashed #8bc34a;
-      border-radius: 10px;
-    }
-
-    .bench-area.drag-over {
-      background: #dcedc8;
-      border-color: #33691e;
-    }
-
+    h1 { margin: 0; font-size: 1.05rem; color: #fff; text-shadow: 1.5px 1.5px 0 var(--border); }
+    .auth-panel { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .status-text { font-size: .68rem; font-weight: 600; color: #1b5e20; background: rgba(255,255,255,.94); padding: 3px 8px; border-radius: 10px; }
+    .btn { background: #ffca28; color: #263238; border: 2px solid var(--border); box-shadow: 2px 2px 0 var(--border); padding: 4px 10px; border-radius: 16px; font-weight: bold; font-size: .72rem; cursor: pointer; }
+    .section-box { background: rgba(252,255,248,.94); border: 2px solid var(--border); box-shadow: var(--shadow); border-radius: 14px; padding: 9px; margin-bottom: 10px; }
+    .section-title { font-weight: bold; font-size: .88rem; color: #1b431e; margin-bottom: 7px; border-bottom: 2px dashed #b7d3a8; padding-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+    .count-badge { font-size: .7rem; font-weight: 600; color: #33691e; background: #e8f5e9; border: 1px solid #a5d6a7; padding: 1px 7px; border-radius: 10px; }
+    .bench-area { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 5px; min-height: 62px; max-height: 230px; overflow-y: auto; padding: 6px; background: rgba(241,248,233,.75); border: 1.5px dashed #8bc34a; border-radius: 10px; }
+    .bench-area.drag-over { background: #dcedc8; border-color: #33691e; }
     .student-card {
-      padding: 4px;
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: bold;
-      border: 2px solid;
-      cursor: grab;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.12);
-      min-height: 30px;
+      padding: 4px; border-radius: 10px; font-size: .72rem; font-weight: bold; border: 2px solid;
+      cursor: grab; user-select: none; display: flex; align-items: center; justify-content: center;
+      text-align: center; box-shadow: 1px 1px 0 rgba(0,0,0,.12); min-height: 30px;
     }
-
-    .student-card.girl { background: var(--girl-pink); border-color: var(--girl-pink-border); color: var(--girl-text); }
-    .student-card.boy  { background: var(--boy-blue); border-color: var(--boy-blue-border); color: var(--boy-text); }
+    .student-card.girl { background: var(--girl-bg); border-color: var(--girl-bd); color: var(--girl-tx); }
+    .student-card.boy  { background: var(--boy-bg);  border-color: var(--boy-bd);  color: var(--boy-tx); }
     .student-card.selected { outline: 2.5px solid #ff9800; transform: scale(1.06); z-index: 2; }
-    .student-card.dragging { opacity: 0.5; }
-
-    /* ===== 角色格子卡片 ===== */
-    .map-card {
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-height: 58px;
-      min-width: 0;
-      background: #f1f8e9;
-    }
-
-    .map-title {
-      font-weight: bold;
-      font-size: 0.68rem;
-      text-align: center;
-      color: #1b3a1d;
-      outline: none;
-      overflow-wrap: break-word;
-      line-height: 1.2;
-    }
-
-    .map-title[contenteditable="true"] {
-      border-bottom: 1px dashed rgba(0, 0, 0, 0.4);
-    }
-
-    .map-slot {
-      flex: 1;
-      min-height: 30px;
-      border: 1.5px dashed rgba(46, 90, 44, 0.45);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.68);
-    }
-
-    .map-slot.drag-over {
-      background: #fff9c4;
-      border-color: #f57f17;
-      border-style: solid;
-    }
-
-    .map-slot .student-card {
-      width: 100%;
-      min-height: 26px;
-      font-size: 0.68rem;
-    }
-
-    /* ===== 演員區（11員） ===== */
-    .actor-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
+    .student-card.dragging { opacity: .45; }
+    .map-card { border: 2px solid var(--border); border-radius: 10px; padding: 4px; display: flex; flex-direction: column; gap: 3px; min-height: 58px; min-width: 0; background: #f1f8e9; }
+    .map-title { font-weight: bold; font-size: .68rem; text-align: center; color: #1b3a1d; outline: none; overflow-wrap: break-word; line-height: 1.2; }
+    .map-title[contenteditable="true"] { border-bottom: 1px dashed rgba(0,0,0,.4); }
+    .map-slot { flex: 1; min-height: 30px; border: 1.5px dashed rgba(46,90,44,.45); border-radius: 8px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.68); }
+    .map-slot.drag-over { background: #fff9c4; border-color: #f57f17; border-style: solid; }
+    .map-slot .student-card { width: 100%; min-height: 26px; font-size: .68rem; }
+    .actor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .map-card[data-role="流浪小孩"]   { background: #eef7e6; }
     .map-card[data-role="小孩隨扈"]   { background: #e0f2f1; }
     .map-card[data-role="紅色小矮人"] { background: #ffebee; border-color: #e53935; }
@@ -241,37 +66,16 @@
     .map-card[data-role="青蘋果"]     { background: #dcedc8; border-color: #558b2f; }
     .map-card[data-role="紅蘋果"]     { background: #ffcdd2; border-color: #c62828; }
     .map-card[data-role="引路者"]     { background: #ede7f6; border-color: #5e35b1; }
-
-    /* ===== 舞者區（14員：A組 7員 + B組 7員） ===== */
     .zone { margin-bottom: 8px; }
     .zone:last-child { margin-bottom: 0; }
-
-    .zone-label {
-      display: inline-block;
-      font-weight: bold;
-      font-size: 0.72rem;
-      background: var(--moss-mid);
-      color: #fff;
-      border: 2px solid var(--border-color);
-      border-radius: 8px;
-      padding: 1px 9px;
-      margin-bottom: 5px;
-    }
-
+    .zone-label { display: inline-block; font-weight: bold; font-size: .72rem; background: #558b2f; color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 1px 9px; margin-bottom: 5px; }
     .zone-b .zone-label { background: #388e3c; }
-
-    .dancer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-
+    .dancer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .zone-a .map-card { background: linear-gradient(180deg, #f1f8e9, #e4f3d5); }
     .zone-b .map-card { background: linear-gradient(180deg, #e8f5e9, #d5ecd8); }
   </style>
 </head>
 <body>
-
   <header>
     <h1>🍏 青蘋果樂園音樂劇 🎭</h1>
     <div class="auth-panel">
@@ -285,29 +89,16 @@
       <span>🌱 待分派學員區（可拖曳或點選）</span>
       <span class="count-badge" id="bench-count">剩餘 25 人</span>
     </div>
-    <div
-      class="bench-area"
-      id="bench-area"
-      onclick="returnToBench()"
-      ondragover="handleDragOver(event, this)"
-      ondragleave="handleDragLeave(this)"
-      ondrop="handleDropOnBench(event, this)"
-    ></div>
+    <div class="bench-area" id="bench-area" onclick="returnToBench()" ondragover="onDragOver(event,this)" ondragleave="onDragLeave(this)" ondrop="onDropBench(event,this)"></div>
   </div>
 
   <div class="section-box">
-    <div class="section-title">
-      <span>🎭 演員區</span>
-      <span class="count-badge">11 員</span>
-    </div>
+    <div class="section-title"><span>🎭 演員區</span><span class="count-badge">11 員</span></div>
     <div class="actor-grid" id="actor-jobs"></div>
   </div>
 
   <div class="section-box">
-    <div class="section-title">
-      <span>💃 舞者區</span>
-      <span class="count-badge">14 員</span>
-    </div>
+    <div class="section-title"><span>💃 舞者區</span><span class="count-badge">14 員</span></div>
     <div id="dancer-jobs"></div>
   </div>
 
@@ -322,55 +113,205 @@
       appId: "1:47794298923:web:5f89a558bb93b12ab60abe"
     };
 
-    let dbRef = null;
-    let isEditable = false;
-    let selectedStudentEl = null;
-    let draggedStudentEl = null;
-
-    const defaultStudents = [
-      { id: "01", name: "01李岱臻", gender: "girl" },
-      { id: "02", name: "02林永喜", gender: "girl" },
-      { id: "03", name: "03林品妍", gender: "girl" },
-      { id: "04", name: "04林品璇", gender: "girl" },
-      { id: "05", name: "05林妤晴", gender: "girl" },
-      { id: "06", name: "06邱子芯", gender: "girl" },
-      { id: "07", name: "07張采穎", gender: "girl" },
-      { id: "08", name: "08張祐瑄", gender: "girl" },
-      { id: "09", name: "09陳依槿", gender: "girl" },
-      { id: "10", name: "10劉憶萱", gender: "girl" },
-      { id: "11", name: "11賴沛金", gender: "girl" },
-      { id: "12", name: "12賴苡安", gender: "girl" },
-      { id: "13", name: "13謝苡柔", gender: "girl" },
-      { id: "15", name: "15王辰祐", gender: "boy" },
-      { id: "16", name: "16林弘鎰", gender: "boy" },
-      { id: "17", name: "17林裕鈁", gender: "boy" },
-      { id: "18", name: "18邱渤洲", gender: "boy" },
-      { id: "19", name: "19紀杰", gender: "boy" },
-      { id: "20", name: "20張承煜", gender: "boy" },
-      { id: "21", name: "21陳佑睿", gender: "boy" },
-      { id: "22", name: "22陳利昌", gender: "boy" },
-      { id: "23", name: "23游尚睿", gender: "boy" },
-      { id: "24", name: "24楊佳恩", gender: "boy" },
-      { id: "25", name: "25賴誠恩", gender: "boy" },
+    const students = [
+      { id: "01", name: "01李岱臻", gender: "girl" }, { id: "02", name: "02林永喜", gender: "girl" },
+      { id: "03", name: "03林品妍", gender: "girl" }, { id: "04", name: "04林品璇", gender: "girl" },
+      { id: "05", name: "05林妤晴", gender: "girl" }, { id: "06", name: "06邱子芯", gender: "girl" },
+      { id: "07", name: "07張采穎", gender: "girl" }, { id: "08", name: "08張祐瑄", gender: "girl" },
+      { id: "09", name: "09陳依槿", gender: "girl" }, { id: "10", name: "10劉憶萱", gender: "girl" },
+      { id: "11", name: "11賴沛金", gender: "girl" }, { id: "12", name: "12賴苡安", gender: "girl" },
+      { id: "13", name: "13謝苡柔", gender: "girl" }, { id: "15", name: "15王辰祐", gender: "boy" },
+      { id: "16", name: "16林弘鎰", gender: "boy" },  { id: "17", name: "17林裕鈁", gender: "boy" },
+      { id: "18", name: "18邱渤洲", gender: "boy" },  { id: "19", name: "19紀杰",   gender: "boy" },
+      { id: "20", name: "20張承煜", gender: "boy" },  { id: "21", name: "21陳佑睿", gender: "boy" },
+      { id: "22", name: "22陳利昌", gender: "boy" },  { id: "23", name: "23游尚睿", gender: "boy" },
+      { id: "24", name: "24楊佳恩", gender: "boy" },  { id: "25", name: "25賴誠恩", gender: "boy" },
       { id: "26", name: "26鍾牧辰", gender: "boy" }
     ];
 
-    const defaultActorJobs = [
-      { title: "流浪小孩", role: "流浪小孩" },
-      { title: "小孩隨扈", role: "小孩隨扈" },
-      { title: "紅色小矮人", role: "紅色小矮人" },
-      { title: "黃色小矮人", role: "黃色小矮人" },
-      { title: "藍色小矮人", role: "藍色小矮人" },
-      { title: "粉紅小矮人", role: "粉紅小矮人" },
-      { title: "皇后", role: "皇后" },
-      { title: "白雪公主", role: "白雪公主" },
-      { title: "青蘋果", role: "青蘋果" },
-      { title: "紅蘋果", role: "紅蘋果" },
-      { title: "引路者", role: "引路者" }
+    const actors = [
+      "流浪小孩", "小孩隨扈", "紅色小矮人", "黃色小矮人", "藍色小矮人",
+      "粉紅小矮人", "皇后", "白雪公主", "青蘋果", "紅蘋果", "引路者"
     ];
 
     const dancerGroups = [
       { key: "a", label: "A組（7員）", jobs: ["A組 1", "A組 2", "A組 3", "A組 4", "A組 5", "A組 6", "A組 7"] },
       { key: "b", label: "B組（7員）", jobs: ["B組 1", "B組 2", "B組 3", "B組 4", "B組 5", "B組 6", "B組 7"] }
     ];
-    const defaultDancerJobs = dancerGroups.flatMap(g => g.jobs.map(title => ({ title, group: g.key })));
+
+    let dbRef = null, isEditable = false, selectedEl = null, draggedEl = null, ghostEl = null;
+
+    function makeCard(idx, prefix, title, role) {
+      const div = document.createElement("div");
+      div.className = "map-card";
+      if (role) div.setAttribute("data-role", role);
+      div.innerHTML = `<div class="map-title" id="title-${prefix}-${idx}" onblur="saveToCloud()">${title}</div>` +
+                      `<div class="map-slot" id="slot-${prefix}-${idx}" onclick="onSlotClick(this)" ondragover="onDragOver(event,this)" ondragleave="onDragLeave(this)" ondrop="onDropSlot(event,this)"></div>`;
+      return div;
+    }
+
+    function moveStudentToSlot(studentEl, slotEl) {
+      const from = studentEl.parentElement;
+      if (from === slotEl) return;
+      if (slotEl.children.length > 0) {
+        const old = slotEl.children[0];
+        if (from && from.classList.contains("map-slot")) from.appendChild(old);
+        else document.getElementById("bench-area").appendChild(old);
+      }
+      slotEl.appendChild(studentEl);
+      updateCount();
+      saveToCloud();
+    }
+
+    function bindTouchDrag(card) {
+      let sx = 0, sy = 0, moved = false;
+      card.addEventListener("touchstart", (e) => {
+        if (!isEditable) return;
+        const t = e.touches[0];
+        sx = t.clientX; sy = t.clientY; moved = false;
+      }, { passive: true });
+
+      card.addEventListener("touchmove", (e) => {
+        if (!isEditable) return;
+        const t = e.touches[0];
+        if (!moved && (Math.abs(t.clientX - sx) > 8 || Math.abs(t.clientY - sy) > 8)) {
+          moved = true;
+          clearSelection();
+          card.classList.add("dragging");
+          ghostEl = card.cloneNode(true);
+          Object.assign(ghostEl.style, { position: "fixed", pointerEvents: "none", zIndex: 9999, opacity: "0.9", width: card.offsetWidth + "px", transform: "scale(1.08)" });
+          document.body.appendChild(ghostEl);
+        }
+        if (moved) {
+          e.preventDefault();
+          ghostEl.style.left = (t.clientX - card.offsetWidth / 2) + "px";
+          ghostEl.style.top = (t.clientY - 16) + "px";
+          document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+          const under = document.elementFromPoint(t.clientX, t.clientY);
+          const target = under && (under.closest(".map-slot") || under.closest("#bench-area"));
+          if (target) target.classList.add("drag-over");
+        }
+      }, { passive: false });
+
+      card.addEventListener("touchend", (e) => {
+        if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+        card.classList.remove("dragging");
+        document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+        if (!isEditable || !moved) return;
+        const t = e.changedTouches[0];
+        const under = document.elementFromPoint(t.clientX, t.clientY);
+        const slot = under && under.closest(".map-slot");
+        const bench = under && under.closest("#bench-area");
+        if (slot) moveStudentToSlot(card, slot);
+        else if (bench) { bench.appendChild(card); updateCount(); saveToCloud(); }
+      });
+    }
+
+    function initUI() {
+      const actorBox = document.getElementById("actor-jobs");
+      actors.forEach((name, i) => actorBox.appendChild(makeCard(i, "actor", name, name)));
+
+      const dancerBox = document.getElementById("dancer-jobs");
+      let dIdx = 0;
+      dancerGroups.forEach(g => {
+        const z = document.createElement("div");
+        z.className = `zone zone-${g.key}`;
+        z.innerHTML = `<div class="zone-label">${g.label}</div><div class="dancer-grid"></div>`;
+        const grid = z.querySelector(".dancer-grid");
+        g.jobs.forEach(t => { grid.appendChild(makeCard(dIdx++, "dancer", t, "")); });
+        dancerBox.appendChild(z);
+      });
+
+      const bench = document.getElementById("bench-area");
+      students.forEach(s => {
+        const c = document.createElement("div");
+        c.className = `student-card ${s.gender}`;
+        c.id = `student-${s.id}`;
+        c.textContent = s.name;
+        c.draggable = true;
+        c.onclick = (e) => { e.stopPropagation(); if (!isEditable) return; if (selectedEl === c) { clearSelection(); return; } clearSelection(); selectedEl = c; c.classList.add("selected"); };
+        c.ondragstart = (e) => { if (!isEditable) { e.preventDefault(); return; } clearSelection(); draggedEl = c; c.classList.add("dragging"); e.dataTransfer.setData("text/plain", c.id); };
+        c.ondragend = () => { c.classList.remove("dragging"); draggedEl = null; document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); };
+        bindTouchDrag(c);
+        bench.appendChild(c);
+      });
+      updateCount();
+    }
+
+    function updateCount() {
+      document.getElementById("bench-count").textContent = `剩餘 ${document.getElementById("bench-area").children.length} 人`;
+    }
+
+    function onDragOver(e, el) { if (isEditable && draggedEl) { e.preventDefault(); el.classList.add("drag-over"); } }
+    function onDragLeave(el) { el.classList.remove("drag-over"); }
+    function onDropSlot(e, slot) { e.preventDefault(); slot.classList.remove("drag-over"); if (isEditable && draggedEl) moveStudentToSlot(draggedEl, slot); }
+    function onDropBench(e, bench) { e.preventDefault(); bench.classList.remove("drag-over"); if (isEditable && draggedEl) { bench.appendChild(draggedEl); updateCount(); saveToCloud(); } }
+
+    function onSlotClick(slot) {
+      if (!isEditable) return;
+      if (selectedEl) { moveStudentToSlot(selectedEl, slot); clearSelection(); }
+      else if (slot.children.length > 0) { document.getElementById("bench-area").appendChild(slot.children[0]); updateCount(); saveToCloud(); }
+    }
+
+    function returnToBench() {
+      if (!isEditable || !selectedEl) return;
+      document.getElementById("bench-area").appendChild(selectedEl);
+      clearSelection(); updateCount(); saveToCloud();
+    }
+
+    function clearSelection() { if (selectedEl) { selectedEl.classList.remove("selected"); selectedEl = null; } }
+
+    function toggleEdit() {
+      if (!isEditable) {
+        const pwd = prompt("請輸入編輯密碼：");
+        if (pwd === "clean183") {
+          isEditable = true;
+          document.getElementById("lock-status").textContent = "🔓 編輯模式已解鎖（變更將實時同步）";
+          document.querySelectorAll(".map-title").forEach(el => el.contentEditable = "true");
+          alert("驗證成功！可直接拖曳學員，或點擊學員與格子進行角色分配。");
+        } else if (pwd !== null) alert("密碼是班導的身高！");
+      } else {
+        isEditable = false;
+        document.getElementById("lock-status").textContent = "🔒 瀏覽模式（實時同步中）";
+        document.querySelectorAll(".map-title").forEach(el => el.contentEditable = "false");
+        clearSelection();
+      }
+    }
+
+    function saveToCloud() {
+      if (!dbRef || !isEditable) return;
+      const state = { assignments: {}, titles: {} };
+      document.querySelectorAll(".map-slot").forEach(slot => { if (slot.children.length > 0) state.assignments[slot.id] = slot.children[0].id; });
+      document.querySelectorAll(".map-title").forEach(t => { state.titles[t.id] = t.textContent; });
+      dbRef.set(state);
+    }
+
+    function applyCloudData(data) {
+      const bench = document.getElementById("bench-area");
+      students.forEach(s => { const el = document.getElementById(`student-${s.id}`); if (el) bench.appendChild(el); });
+      if (data.titles) {
+        Object.keys(data.titles).forEach(id => {
+          const el = document.getElementById(id), val = data.titles[id];
+          if (el && document.activeElement !== el && !/^小矮人 \d+$/.test(val) && !/^[AB]組 \d+$/.test(val)) el.textContent = val;
+        });
+      }
+      if (data.assignments) {
+        Object.keys(data.assignments).forEach(slotId => {
+          const slot = document.getElementById(slotId), st = document.getElementById(data.assignments[slotId]);
+          if (slot && st) slot.appendChild(st);
+        });
+      }
+      updateCount();
+    }
+
+    initUI();
+    try {
+      if (typeof firebase !== "undefined") {
+        firebase.initializeApp(firebaseConfig);
+        dbRef = firebase.database().ref("green_apple_musical");
+        dbRef.on("value", snap => { const d = snap.val(); if (d) applyCloudData(d); else saveToCloud(); });
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
