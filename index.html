@@ -19,10 +19,7 @@
       --boy-blue-border: #81d4fa;
       --boy-text: #0277bd;
       --shadow: 2px 3px 0px rgba(24, 48, 26, 0.75);
-      --moss-dark: #2e5a2c;
       --moss-mid: #558b2f;
-      --moss-light: #8bc34a;
-      --apple-green: #7cb342;
     }
 
     * {
@@ -39,16 +36,15 @@
       margin-left: auto;
       margin-right: auto;
       min-height: 100vh;
-      /* Pikmin 質感森林：樹冠光影 + 苔蘚綠地 + 嫩葉/五瓣花/花蜜露珠無縫圖騰 */
+      /* Pikmin 質感森林背景 */
       background-color: #3a6b35;
       background-image:
-        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 205, 0.34) 0%, rgba(255, 250, 205, 0) 48%),
-        radial-gradient(ellipse at 82% 28%, rgba(220, 248, 175, 0.28) 0%, rgba(220, 248, 175, 0) 45%),
-        radial-gradient(ellipse at 30% 68%, rgba(255, 248, 196, 0.24) 0%, rgba(255, 248, 196, 0) 50%),
-        radial-gradient(ellipse at 78% 85%, rgba(197, 225, 165, 0.26) 0%, rgba(197, 225, 165, 0) 46%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none'%3E%3Ccircle cx='32' cy='38' r='22' fill='%234d8542' fill-opacity='0.45'/%3E%3Ccircle cx='124' cy='112' r='26' fill='%232c5729' fill-opacity='0.45'/%3E%3Ccircle cx='118' cy='34' r='16' fill='%23639e4c' fill-opacity='0.35'/%3E%3Ccircle cx='42' cy='126' r='18' fill='%23579144' fill-opacity='0.38'/%3E%3Cpath d='M28 52 Q28 38 35 32' stroke='%239ccc65' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M35 32 C43 27 48 33 41 38 C37 41 34 36 35 32 Z' fill='%23aed581'/%3E%3Cpath d='M32 37 C24 33 21 39 27 42 C31 44 33 40 32 37 Z' fill='%238bc34a'/%3E%3Cg transform='translate(116, 36)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(44, 118) scale(0.85)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='0' cy='0' r='3.4' fill='%23ff8f00'/%3E%3C/g%3E%3Cg transform='translate(122, 114)'%3E%3Ccircle cx='0' cy='-5' r='4.2' fill='%237cb342'/%3E%3Ccircle cx='-4.5' cy='3' r='4.2' fill='%23689f38'/%3E%3Ccircle cx='4.5' cy='3' r='4.2' fill='%238bc34a'/%3E%3C/g%3E%3Ccircle cx='78' cy='22' r='3.2' fill='%23ffe082' fill-opacity='0.85'/%3E%3Ccircle cx='82' cy='82' r='4' fill='%23ffd54f' fill-opacity='0.8'/%3E%3Ccircle cx='18' cy='86' r='2.8' fill='%23fff59d' fill-opacity='0.75'/%3E%3Cellipse cx='86' cy='138' rx='7' ry='4.5' fill='%2378909c' fill-opacity='0.45'/%3E%3Cellipse cx='146' cy='72' rx='5.5' ry='3.8' fill='%2390a4ae' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 205, 0.34) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 28%, rgba(220, 248, 175, 0.28) 0%, transparent 45%),
+        radial-gradient(ellipse at 30% 68%, rgba(255, 248, 196, 0.24) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none'%3E%3Ccircle cx='32' cy='38' r='22' fill='%234d8542' fill-opacity='0.45'/%3E%3Ccircle cx='124' cy='112' r='26' fill='%232c5729' fill-opacity='0.45'/%3E%3Cpath d='M28 52 Q28 38 35 32' stroke='%239ccc65' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M35 32 C43 27 48 33 41 38 C37 41 34 36 35 32 Z' fill='%23aed581'/%3E%3Cpath d='M32 37 C24 33 21 39 27 42 C31 44 33 40 32 37 Z' fill='%238bc34a'/%3E%3Cg transform='translate(116,36)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(44,118) scale(0.85)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='0' cy='0' r='3.4' fill='%23ff8f00'/%3E%3C/g%3E%3Cg transform='translate(122,114)'%3E%3Ccircle cx='0' cy='-5' r='4.2' fill='%237cb342'/%3E%3Ccircle cx='-4.5' cy='3' r='4.2' fill='%23689f38'/%3E%3Ccircle cx='4.5' cy='3' r='4.2' fill='%238bc34a'/%3E%3C/g%3E%3Ccircle cx='82' cy='82' r='4' fill='%23ffd54f' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(165deg, #4f8a42 0%, #376832 48%, #284e26 100%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 160px 160px, 100% 100%;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 160px 160px, 100% 100%;
       background-attachment: fixed;
     }
 
@@ -104,17 +100,10 @@
       font-size: 0.72rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.1s ease;
-    }
-
-    .btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px var(--border-color);
     }
 
     .section-box {
-      background: rgba(252, 255, 248, 0.93);
-      backdrop-filter: blur(4px);
+      background: rgba(252, 255, 248, 0.94);
       border: 2px solid var(--border-color);
       box-shadow: var(--shadow);
       border-radius: 14px;
@@ -156,7 +145,6 @@
       background: rgba(241, 248, 233, 0.75);
       border: 1.5px dashed #8bc34a;
       border-radius: 10px;
-      transition: background 0.15s, border-color 0.15s;
     }
 
     .bench-area.drag-over {
@@ -165,7 +153,7 @@
     }
 
     .student-card {
-      padding: 4px 4px;
+      padding: 4px;
       border-radius: 10px;
       font-size: 0.72rem;
       font-weight: bold;
@@ -178,36 +166,14 @@
       text-align: center;
       box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.12);
       min-height: 30px;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .student-card:active {
-      cursor: grabbing;
-    }
+    .student-card.girl { background: var(--girl-pink); border-color: var(--girl-pink-border); color: var(--girl-text); }
+    .student-card.boy  { background: var(--boy-blue); border-color: var(--boy-blue-border); color: var(--boy-text); }
+    .student-card.selected { outline: 2.5px solid #ff9800; transform: scale(1.06); z-index: 2; }
+    .student-card.dragging { opacity: 0.5; }
 
-    .student-card.girl {
-      background: var(--girl-pink);
-      border-color: var(--girl-pink-border);
-      color: var(--girl-text);
-    }
-
-    .student-card.boy {
-      background: var(--boy-blue);
-      border-color: var(--boy-blue-border);
-      color: var(--boy-text);
-    }
-
-    .student-card.selected {
-      outline: 2.5px solid #ff9800;
-      transform: scale(1.06);
-      z-index: 2;
-    }
-
-    .student-card.dragging {
-      opacity: 0.5;
-    }
-
-    /* ===== 通用角色格子卡片 ===== */
+    /* ===== 角色格子卡片 ===== */
     .map-card {
       border: 2px solid var(--border-color);
       border-radius: 10px;
@@ -243,7 +209,6 @@
       align-items: center;
       justify-content: center;
       background: rgba(255, 255, 255, 0.68);
-      transition: background 0.15s, border-color 0.15s;
     }
 
     .map-slot.drag-over {
@@ -258,7 +223,7 @@
       font-size: 0.68rem;
     }
 
-    /* ===== 演員區（11員）：每列 3 格 ===== */
+    /* ===== 演員區（11員） ===== */
     .actor-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -277,13 +242,9 @@
     .map-card[data-role="紅蘋果"]     { background: #ffcdd2; border-color: #c62828; }
     .map-card[data-role="引路者"]     { background: #ede7f6; border-color: #5e35b1; }
 
-    /* ===== 舞者區（14員）：A組 7員 + B組 7員 ===== */
-    .zone {
-      margin-bottom: 8px;
-    }
-    .zone:last-child {
-      margin-bottom: 0;
-    }
+    /* ===== 舞者區（14員：A組 7員 + B組 7員） ===== */
+    .zone { margin-bottom: 8px; }
+    .zone:last-child { margin-bottom: 0; }
 
     .zone-label {
       display: inline-block;
@@ -297,9 +258,7 @@
       margin-bottom: 5px;
     }
 
-    .zone-b .zone-label {
-      background: #388e3c;
-    }
+    .zone-b .zone-label { background: #388e3c; }
 
     .dancer-grid {
       display: grid;
@@ -307,13 +266,8 @@
       gap: 5px;
     }
 
-    .zone-a .map-card {
-      background: linear-gradient(180deg, #f1f8e9, #e4f3d5);
-    }
-
-    .zone-b .map-card {
-      background: linear-gradient(180deg, #e8f5e9, #d5ecd8);
-    }
+    .zone-a .map-card { background: linear-gradient(180deg, #f1f8e9, #e4f3d5); }
+    .zone-b .map-card { background: linear-gradient(180deg, #e8f5e9, #d5ecd8); }
   </style>
 </head>
 <body>
@@ -368,20 +322,11 @@
       appId: "1:47794298923:web:5f89a558bb93b12ab60abe"
     };
 
-    // 初始化 Firebase
     let dbRef = null;
-    try {
-      firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database().ref('green_apple_musical');
-    } catch (e) {
-      console.log("Firebase 尚未正確設定連線");
-    }
-
     let isEditable = false;
     let selectedStudentEl = null;
     let draggedStudentEl = null;
 
-    // 保留原名單（共 25 位同學）
     const defaultStudents = [
       { id: "01", name: "01李岱臻", gender: "girl" },
       { id: "02", name: "02林永喜", gender: "girl" },
@@ -390,4 +335,42 @@
       { id: "05", name: "05林妤晴", gender: "girl" },
       { id: "06", name: "06邱子芯", gender: "girl" },
       { id: "07", name: "07張采穎", gender: "girl" },
-      { id:
+      { id: "08", name: "08張祐瑄", gender: "girl" },
+      { id: "09", name: "09陳依槿", gender: "girl" },
+      { id: "10", name: "10劉憶萱", gender: "girl" },
+      { id: "11", name: "11賴沛金", gender: "girl" },
+      { id: "12", name: "12賴苡安", gender: "girl" },
+      { id: "13", name: "13謝苡柔", gender: "girl" },
+      { id: "15", name: "15王辰祐", gender: "boy" },
+      { id: "16", name: "16林弘鎰", gender: "boy" },
+      { id: "17", name: "17林裕鈁", gender: "boy" },
+      { id: "18", name: "18邱渤洲", gender: "boy" },
+      { id: "19", name: "19紀杰", gender: "boy" },
+      { id: "20", name: "20張承煜", gender: "boy" },
+      { id: "21", name: "21陳佑睿", gender: "boy" },
+      { id: "22", name: "22陳利昌", gender: "boy" },
+      { id: "23", name: "23游尚睿", gender: "boy" },
+      { id: "24", name: "24楊佳恩", gender: "boy" },
+      { id: "25", name: "25賴誠恩", gender: "boy" },
+      { id: "26", name: "26鍾牧辰", gender: "boy" }
+    ];
+
+    const defaultActorJobs = [
+      { title: "流浪小孩", role: "流浪小孩" },
+      { title: "小孩隨扈", role: "小孩隨扈" },
+      { title: "紅色小矮人", role: "紅色小矮人" },
+      { title: "黃色小矮人", role: "黃色小矮人" },
+      { title: "藍色小矮人", role: "藍色小矮人" },
+      { title: "粉紅小矮人", role: "粉紅小矮人" },
+      { title: "皇后", role: "皇后" },
+      { title: "白雪公主", role: "白雪公主" },
+      { title: "青蘋果", role: "青蘋果" },
+      { title: "紅蘋果", role: "紅蘋果" },
+      { title: "引路者", role: "引路者" }
+    ];
+
+    const dancerGroups = [
+      { key: "a", label: "A組（7員）", jobs: ["A組 1", "A組 2", "A組 3", "A組 4", "A組 5", "A組 6", "A組 7"] },
+      { key: "b", label: "B組（7員）", jobs: ["B組 1", "B組 2", "B組 3", "B組 4", "B組 5", "B組 6", "B組 7"] }
+    ];
+    const defaultDancerJobs = dancerGroups.flatMap(g => g.jobs.map(title => ({ title, group: g.key })));
