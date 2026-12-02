@@ -258,7 +258,7 @@
       font-size: 0.68rem;
     }
 
-    /* ===== 演員區（9員）：3列 x 3格 ===== */
+    /* ===== 演員區（11員）：每列 3 格 ===== */
     .actor-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -274,8 +274,10 @@
     .map-card[data-role="皇后"]       { background: #f3e5f5; border-color: #7b1fa2; }
     .map-card[data-role="白雪公主"]   { background: #fff8e1; border-color: #ff8f00; }
     .map-card[data-role="青蘋果"]     { background: #dcedc8; border-color: #558b2f; }
+    .map-card[data-role="紅蘋果"]     { background: #ffcdd2; border-color: #c62828; }
+    .map-card[data-role="引路者"]     { background: #ede7f6; border-color: #5e35b1; }
 
-    /* ===== 舞者區（16員）：A組 8員 + B組 8員 ===== */
+    /* ===== 舞者區（14員）：A組 7員 + B組 7員 ===== */
     .zone {
       margin-bottom: 8px;
     }
@@ -342,7 +344,7 @@
   <div class="section-box">
     <div class="section-title">
       <span>🎭 演員區</span>
-      <span class="count-badge">9 員</span>
+      <span class="count-badge">11 員</span>
     </div>
     <div class="actor-grid" id="actor-jobs"></div>
   </div>
@@ -350,7 +352,7 @@
   <div class="section-box">
     <div class="section-title">
       <span>💃 舞者區</span>
-      <span class="count-badge">16 員</span>
+      <span class="count-badge">14 員</span>
     </div>
     <div id="dancer-jobs"></div>
   </div>
@@ -388,339 +390,4 @@
       { id: "05", name: "05林妤晴", gender: "girl" },
       { id: "06", name: "06邱子芯", gender: "girl" },
       { id: "07", name: "07張采穎", gender: "girl" },
-      { id: "08", name: "08張祐瑄", gender: "girl" },
-      { id: "09", name: "09陳依槿", gender: "girl" },
-      { id: "10", name: "10劉憶萱", gender: "girl" },
-      { id: "11", name: "11賴沛金", gender: "girl" },
-      { id: "12", name: "12賴苡安", gender: "girl" },
-      { id: "13", name: "13謝苡柔", gender: "girl" },
-      { id: "15", name: "15王辰祐", gender: "boy" },
-      { id: "16", name: "16林弘鎰", gender: "boy" },
-      { id: "17", name: "17林裕鈁", gender: "boy" },
-      { id: "18", name: "18邱渤洲", gender: "boy" },
-      { id: "19", name: "19紀杰", gender: "boy" },
-      { id: "20", name: "20張承煜", gender: "boy" },
-      { id: "21", name: "21陳佑睿", gender: "boy" },
-      { id: "22", name: "22陳利昌", gender: "boy" },
-      { id: "23", name: "23游尚睿", gender: "boy" },
-      { id: "24", name: "24楊佳恩", gender: "boy" },
-      { id: "25", name: "25賴誠恩", gender: "boy" },
-      { id: "26", name: "26鍾牧辰", gender: "boy" }
-    ];
-
-    // 演員區（9員）
-    const defaultActorJobs = [
-      { title: "流浪小孩", role: "流浪小孩" },
-      { title: "小孩隨扈", role: "小孩隨扈" },
-      { title: "紅色小矮人", role: "紅色小矮人" },
-      { title: "黃色小矮人", role: "黃色小矮人" },
-      { title: "藍色小矮人", role: "藍色小矮人" },
-      { title: "粉紅小矮人", role: "粉紅小矮人" },
-      { title: "皇后", role: "皇后" },
-      { title: "白雪公主", role: "白雪公主" },
-      { title: "青蘋果", role: "青蘋果" }
-    ];
-
-    // 舞者區（16員：A組 8個、B組 8個）
-    const dancerGroups = [
-      {
-        key: "a",
-        label: "A組（8員）",
-        jobs: ["A組 1", "A組 2", "A組 3", "A組 4", "A組 5", "A組 6", "A組 7", "A組 8"]
-      },
-      {
-        key: "b",
-        label: "B組（8員）",
-        jobs: ["B組 1", "B組 2", "B組 3", "B組 4", "B組 5", "B組 6", "B組 7", "B組 8"]
-      }
-    ];
-    const defaultDancerJobs = dancerGroups.flatMap(g => g.jobs.map(title => ({ title, group: g.key })));
-
-    // 頁面初始化
-    function init() {
-      renderBaseStructure();
-      updateBenchCount();
-      if (dbRef) {
-        dbRef.on('value', (snapshot) => {
-          const data = snapshot.val();
-          if (data) {
-            applyCloudData(data);
-          } else {
-            saveToCloud();
-          }
-        });
-      }
-    }
-
-    function renderBaseStructure() {
-      renderActorJobs();
-      renderDancerJobs();
-
-      const bench = document.getElementById('bench-area');
-      bench.innerHTML = '';
-      defaultStudents.forEach(s => {
-        const card = document.createElement('div');
-        card.className = `student-card ${s.gender}`;
-        card.id = `student-${s.id}`;
-        card.innerText = s.name;
-        card.setAttribute('draggable', 'true');
-
-        // 點選操作
-        card.onclick = (e) => {
-          e.stopPropagation();
-          handleStudentClick(card);
-        };
-
-        // 拖曳操作
-        card.ondragstart = (e) => {
-          if (!isEditable) {
-            e.preventDefault();
-            return;
-          }
-          clearSelection();
-          draggedStudentEl = card;
-          card.classList.add('dragging');
-          e.dataTransfer.effectAllowed = 'move';
-          e.dataTransfer.setData('text/plain', card.id);
-        };
-
-        card.ondragend = () => {
-          card.classList.remove('dragging');
-          draggedStudentEl = null;
-          document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-        };
-
-        bench.appendChild(card);
-      });
-    }
-
-    function makeMapCard(idx, prefix, title, roleAttr) {
-      const card = document.createElement('div');
-      card.className = 'map-card';
-      if (roleAttr) card.setAttribute('data-role', roleAttr);
-      card.innerHTML = `
-        <div class="map-title" id="title-${prefix}-${idx}" contenteditable="${isEditable}" onblur="saveToCloud()">${title}</div>
-        <div
-          class="map-slot"
-          id="slot-${prefix}-${idx}"
-          onclick="handleSlotClick(this)"
-          ondragover="handleDragOver(event, this)"
-          ondragleave="handleDragLeave(this)"
-          ondrop="handleDropOnSlot(event, this)"
-        ></div>
-      `;
-      return card;
-    }
-
-    // 渲染演員區（9員）
-    function renderActorJobs() {
-      const container = document.getElementById('actor-jobs');
-      container.innerHTML = '';
-      defaultActorJobs.forEach((job, idx) => {
-        container.appendChild(makeMapCard(idx, 'actor', job.title, job.role));
-      });
-    }
-
-    // 渲染舞者區（A組8員 + B組8員）
-    function renderDancerJobs() {
-      const container = document.getElementById('dancer-jobs');
-      container.innerHTML = '';
-      let globalIdx = 0;
-
-      dancerGroups.forEach(group => {
-        const zoneEl = document.createElement('div');
-        zoneEl.className = `zone zone-${group.key}`;
-
-        const labelEl = document.createElement('div');
-        labelEl.className = 'zone-label';
-        labelEl.innerText = group.label;
-        zoneEl.appendChild(labelEl);
-
-        const gridEl = document.createElement('div');
-        gridEl.className = 'dancer-grid';
-
-        group.jobs.forEach(title => {
-          gridEl.appendChild(makeMapCard(globalIdx, 'dancer', title, ''));
-          globalIdx++;
-        });
-
-        zoneEl.appendChild(gridEl);
-        container.appendChild(zoneEl);
-      });
-    }
-
-    function updateBenchCount() {
-      const bench = document.getElementById('bench-area');
-      const badge = document.getElementById('bench-count');
-      if (bench && badge) {
-        badge.innerText = `剩餘 ${bench.children.length} 人`;
-      }
-    }
-
-    // 儲存至 Firebase 雲端
-    function saveToCloud() {
-      if (!dbRef || !isEditable) return;
-
-      const state = { assignments: {}, titles: {} };
-
-      defaultActorJobs.forEach((_, idx) => {
-        const slot = document.getElementById(`slot-actor-${idx}`);
-        const titleEl = document.getElementById(`title-actor-${idx}`);
-        if (slot && slot.children.length > 0) state.assignments[`slot-actor-${idx}`] = slot.children[0].id;
-        if (titleEl) state.titles[`title-actor-${idx}`] = titleEl.innerText;
-      });
-
-      defaultDancerJobs.forEach((_, idx) => {
-        const slot = document.getElementById(`slot-dancer-${idx}`);
-        const titleEl = document.getElementById(`title-dancer-${idx}`);
-        if (slot && slot.children.length > 0) state.assignments[`slot-dancer-${idx}`] = slot.children[0].id;
-        if (titleEl) state.titles[`title-dancer-${idx}`] = titleEl.innerText;
-      });
-
-      dbRef.set(state);
-    }
-
-    // 讀取並套用雲端資料
-    function applyCloudData(data) {
-      const bench = document.getElementById('bench-area');
-      defaultStudents.forEach(s => {
-        const studentEl = document.getElementById(`student-${s.id}`);
-        if (studentEl) bench.appendChild(studentEl);
-      });
-
-      const legacyDwarfTitles = ["小矮人 1", "小矮人 2", "小矮人 3", "小矮人 4"];
-      if (data.titles) {
-        Object.keys(data.titles).forEach(titleId => {
-          const titleEl = document.getElementById(titleId);
-          const savedTitle = data.titles[titleId];
-          if (titleEl && document.activeElement !== titleEl && !legacyDwarfTitles.includes(savedTitle)) {
-            titleEl.innerText = savedTitle;
-          }
-        });
-      }
-
-      if (data.assignments) {
-        Object.keys(data.assignments).forEach(slotId => {
-          const slot = document.getElementById(slotId);
-          const studentEl = document.getElementById(data.assignments[slotId]);
-          if (slot && studentEl) {
-            slot.appendChild(studentEl);
-          }
-        });
-      }
-
-      updateBenchCount();
-    }
-
-    // 解鎖密碼機制
-    function toggleEdit() {
-      if (!isEditable) {
-        const pwd = prompt("請輸入編輯密碼：");
-        if (pwd === "apple6767") {
-          isEditable = true;
-          document.getElementById('lock-status').innerText = "🔓 編輯模式已解鎖（變更將實時同步）";
-          document.querySelectorAll('.map-title').forEach(el => el.setAttribute('contenteditable', 'true'));
-          alert("驗證成功！可直接拖曳學員，或點擊學員與格子進行角色分配。");
-        } else if (pwd !== null) {
-          alert("密碼是班導的身高！");
-        }
-      } else {
-        isEditable = false;
-        document.getElementById('lock-status').innerText = "🔒 瀏覽模式（實時同步中）";
-        document.querySelectorAll('.map-title').forEach(el => el.setAttribute('contenteditable', 'false'));
-        clearSelection();
-      }
-    }
-
-    // ===== 拖曳事件處理 =====
-    function handleDragOver(e, targetEl) {
-      if (!isEditable || !draggedStudentEl) return;
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'move';
-      targetEl.classList.add('drag-over');
-    }
-
-    function handleDragLeave(targetEl) {
-      targetEl.classList.remove('drag-over');
-    }
-
-    function handleDropOnSlot(e, slotEl) {
-      e.preventDefault();
-      slotEl.classList.remove('drag-over');
-      if (!isEditable || !draggedStudentEl) return;
-
-      const sourceParent = draggedStudentEl.parentElement;
-      if (sourceParent === slotEl) return;
-
-      if (slotEl.children.length > 0) {
-        const existingStudent = slotEl.children[0];
-        if (sourceParent && sourceParent.classList.contains('map-slot')) {
-          sourceParent.appendChild(existingStudent);
-        } else {
-          document.getElementById('bench-area').appendChild(existingStudent);
-        }
-      }
-
-      slotEl.appendChild(draggedStudentEl);
-      updateBenchCount();
-      saveToCloud();
-    }
-
-    function handleDropOnBench(e, benchEl) {
-      e.preventDefault();
-      benchEl.classList.remove('drag-over');
-      if (!isEditable || !draggedStudentEl) return;
-
-      benchEl.appendChild(draggedStudentEl);
-      updateBenchCount();
-      saveToCloud();
-    }
-
-    // ===== 點選事件處理 =====
-    function handleStudentClick(cardEl) {
-      if (!isEditable) return;
-      if (selectedStudentEl === cardEl) {
-        clearSelection();
-        return;
-      }
-      clearSelection();
-      selectedStudentEl = cardEl;
-      cardEl.classList.add('selected');
-    }
-
-    function handleSlotClick(slotEl) {
-      if (!isEditable) return;
-      if (selectedStudentEl) {
-        if (slotEl.children.length > 0 && slotEl.children[0] !== selectedStudentEl) {
-          document.getElementById('bench-area').appendChild(slotEl.children[0]);
-        }
-        slotEl.appendChild(selectedStudentEl);
-        clearSelection();
-        updateBenchCount();
-        saveToCloud();
-      } else if (slotEl.children.length > 0) {
-        document.getElementById('bench-area').appendChild(slotEl.children[0]);
-        updateBenchCount();
-        saveToCloud();
-      }
-    }
-
-    function returnToBench() {
-      if (!isEditable || !selectedStudentEl) return;
-      document.getElementById('bench-area').appendChild(selectedStudentEl);
-      clearSelection();
-      updateBenchCount();
-      saveToCloud();
-    }
-
-    function clearSelection() {
-      if (selectedStudentEl) {
-        selectedStudentEl.classList.remove('selected');
-        selectedStudentEl = null;
-      }
-    }
-
-    window.onload = init;
-  </script>
-</body>
-</html>
+      { id:
