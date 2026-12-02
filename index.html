@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>文化國中704班日常環境教育地圖</title>
+  <title>青蘋果樂園音樂劇</title>
 
   <!-- 引入 Firebase 雲端資料庫 SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -11,51 +11,54 @@
 
   <style>
     :root {
-      --border-color: #2d3748;
+      --border-color: #233b24;
       --girl-pink: #fce4ec;
       --girl-pink-border: #f48fb1;
       --girl-text: #ad1457;
       --boy-blue: #e1f5fe;
       --boy-blue-border: #81d4fa;
       --boy-text: #0277bd;
-      --shadow: 2px 2px 0px var(--border-color);
-      --leaf-1: #8bc34a;
-      --leaf-2: #aed581;
-      --leaf-3: #dcedc8;
-      --flower: #fff59d;
+      --shadow: 2px 3px 0px rgba(24, 48, 26, 0.75);
+      --moss-dark: #2e5a2c;
+      --moss-mid: #558b2f;
+      --moss-light: #8bc34a;
+      --apple-green: #7cb342;
     }
 
     * {
-      box-sizing: border-box; 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
-      padding: 6px;
-      color: #333;
+      padding: 8px;
+      color: #263238;
       max-width: 480px;
       margin-left: auto;
       margin-right: auto;
-      background-color: #f4f8f0;
+      min-height: 100vh;
+      /* Pikmin 質感森林：樹冠光影 + 苔蘚綠地 + 嫩葉/五瓣花/花蜜露珠無縫圖騰 */
+      background-color: #3a6b35;
       background-image:
-        radial-gradient(circle at 10% 20%, var(--leaf-2) 0 5px, transparent 6px),
-        radial-gradient(circle at 60% 10%, var(--leaf-3) 0 4px, transparent 5px),
-        radial-gradient(circle at 35% 55%, var(--flower) 0 3px, transparent 4px),
-        radial-gradient(circle at 85% 65%, var(--leaf-2) 0 5px, transparent 6px),
-        radial-gradient(circle at 15% 85%, var(--leaf-3) 0 4px, transparent 5px);
-      background-size: 90px 90px;
-      background-repeat: repeat;
+        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 205, 0.34) 0%, rgba(255, 250, 205, 0) 48%),
+        radial-gradient(ellipse at 82% 28%, rgba(220, 248, 175, 0.28) 0%, rgba(220, 248, 175, 0) 45%),
+        radial-gradient(ellipse at 30% 68%, rgba(255, 248, 196, 0.24) 0%, rgba(255, 248, 196, 0) 50%),
+        radial-gradient(ellipse at 78% 85%, rgba(197, 225, 165, 0.26) 0%, rgba(197, 225, 165, 0) 46%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none'%3E%3Ccircle cx='32' cy='38' r='22' fill='%234d8542' fill-opacity='0.45'/%3E%3Ccircle cx='124' cy='112' r='26' fill='%232c5729' fill-opacity='0.45'/%3E%3Ccircle cx='118' cy='34' r='16' fill='%23639e4c' fill-opacity='0.35'/%3E%3Ccircle cx='42' cy='126' r='18' fill='%23579144' fill-opacity='0.38'/%3E%3Cpath d='M28 52 Q28 38 35 32' stroke='%239ccc65' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M35 32 C43 27 48 33 41 38 C37 41 34 36 35 32 Z' fill='%23aed581'/%3E%3Cpath d='M32 37 C24 33 21 39 27 42 C31 44 33 40 32 37 Z' fill='%238bc34a'/%3E%3Cg transform='translate(116, 36)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23ffffff' fill-opacity='0.92'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(44, 118) scale(0.85)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-4.1' cy='5.7' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='-6.6' cy='-2.2' r='4.5' fill='%23fff59d' fill-opacity='0.9'/%3E%3Ccircle cx='0' cy='0' r='3.4' fill='%23ff8f00'/%3E%3C/g%3E%3Cg transform='translate(122, 114)'%3E%3Ccircle cx='0' cy='-5' r='4.2' fill='%237cb342'/%3E%3Ccircle cx='-4.5' cy='3' r='4.2' fill='%23689f38'/%3E%3Ccircle cx='4.5' cy='3' r='4.2' fill='%238bc34a'/%3E%3C/g%3E%3Ccircle cx='78' cy='22' r='3.2' fill='%23ffe082' fill-opacity='0.85'/%3E%3Ccircle cx='82' cy='82' r='4' fill='%23ffd54f' fill-opacity='0.8'/%3E%3Ccircle cx='18' cy='86' r='2.8' fill='%23fff59d' fill-opacity='0.75'/%3E%3Cellipse cx='86' cy='138' rx='7' ry='4.5' fill='%2378909c' fill-opacity='0.45'/%3E%3Cellipse cx='146' cy='72' rx='5.5' ry='3.8' fill='%2390a4ae' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(165deg, #4f8a42 0%, #376832 48%, #284e26 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 160px 160px, 100% 100%;
+      background-attachment: fixed;
     }
 
     header {
-      background: linear-gradient(180deg, var(--leaf-1), #7cb342);
+      background: linear-gradient(135deg, #7cb342 0%, #558b2f 65%, #33691e 100%);
       border: 2px solid var(--border-color);
       box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,10 +68,11 @@
 
     h1 {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       line-height: 1.3;
       color: #fff;
-      text-shadow: 1px 1px 0px var(--border-color);
+      letter-spacing: 0.5px;
+      text-shadow: 1.5px 1.5px 0px var(--border-color);
     }
 
     .auth-panel {
@@ -80,15 +84,18 @@
 
     .status-text {
       font-size: 0.68rem;
-      color: #2e7d32;
-      background: rgba(255,255,255,0.92);
+      font-weight: 600;
+      color: #1b5e20;
+      background: rgba(255, 255, 255, 0.94);
       padding: 3px 8px;
       border-radius: 10px;
+      border: 1px solid rgba(35, 59, 36, 0.25);
       white-space: nowrap;
     }
 
     .btn {
       background: #ffca28;
+      color: #263238;
       border: 2px solid var(--border-color);
       box-shadow: 2px 2px 0px var(--border-color);
       padding: 4px 10px;
@@ -97,37 +104,64 @@
       font-size: 0.72rem;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--border-color);
     }
 
     .section-box {
-      background: rgba(255,255,255,0.94);
+      background: rgba(252, 255, 248, 0.93);
+      backdrop-filter: blur(4px);
       border: 2px solid var(--border-color);
       box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 8px;
+      border-radius: 14px;
+      padding: 9px;
+      margin-bottom: 10px;
     }
 
     .section-title {
       font-weight: bold;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
-      border-bottom: 2px dashed #ddd;
+      font-size: 0.88rem;
+      color: #1b431e;
+      margin-bottom: 7px;
+      border-bottom: 2px dashed #b7d3a8;
       padding-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .count-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #33691e;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      padding: 1px 7px;
+      border-radius: 10px;
     }
 
     /* ===== 待分派學員區 ===== */
     .bench-area {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-      gap: 4px;
-      min-height: 60px;
-      max-height: 220px;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 5px;
+      min-height: 62px;
+      max-height: 230px;
       overflow-y: auto;
       padding: 6px;
-      background: #fafafa;
-      border: 1px dashed #ccc;
-      border-radius: 8px;
+      background: rgba(241, 248, 233, 0.75);
+      border: 1.5px dashed #8bc34a;
+      border-radius: 10px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .bench-area.drag-over {
+      background: #dcedc8;
+      border-color: #33691e;
     }
 
     .student-card {
@@ -136,21 +170,44 @@
       font-size: 0.72rem;
       font-weight: bold;
       border: 2px solid;
-      cursor: pointer;
+      cursor: grab;
       user-select: none;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+      box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.12);
       min-height: 30px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .student-card.girl { background: var(--girl-pink); border-color: var(--girl-pink-border); color: var(--girl-text); }
-    .student-card.boy { background: var(--boy-blue); border-color: var(--boy-blue-border); color: var(--boy-text); }
-    .student-card.selected { outline: 2px solid #ff9800; transform: scale(1.06); }
+    .student-card:active {
+      cursor: grabbing;
+    }
 
-    /* ===== 通用地圖卡片 ===== */
+    .student-card.girl {
+      background: var(--girl-pink);
+      border-color: var(--girl-pink-border);
+      color: var(--girl-text);
+    }
+
+    .student-card.boy {
+      background: var(--boy-blue);
+      border-color: var(--boy-blue-border);
+      color: var(--boy-text);
+    }
+
+    .student-card.selected {
+      outline: 2.5px solid #ff9800;
+      transform: scale(1.06);
+      z-index: 2;
+    }
+
+    .student-card.dragging {
+      opacity: 0.5;
+    }
+
+    /* ===== 通用角色格子卡片 ===== */
     .map-card {
       border: 2px solid var(--border-color);
       border-radius: 10px;
@@ -158,33 +215,41 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      min-height: 56px;
+      min-height: 58px;
       min-width: 0;
       background: #f1f8e9;
     }
 
     .map-title {
       font-weight: bold;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       text-align: center;
+      color: #1b3a1d;
       outline: none;
       overflow-wrap: break-word;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .map-title[contenteditable="true"] {
-      border-bottom: 1px dashed rgba(0,0,0,0.4);
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.4);
     }
 
     .map-slot {
       flex: 1;
       min-height: 30px;
-      border: 1.5px dashed rgba(0,0,0,0.35);
+      border: 1.5px dashed rgba(46, 90, 44, 0.45);
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255,255,255,0.55);
+      background: rgba(255, 255, 255, 0.68);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .map-slot.drag-over {
+      background: #fff9c4;
+      border-color: #f57f17;
+      border-style: solid;
     }
 
     .map-slot .student-card {
@@ -193,49 +258,66 @@
       font-size: 0.68rem;
     }
 
-    /* ===== 外掃區：衛生股長一列 + 其餘6員分2列(每列3格) ===== */
-    #outer-jobs { display: flex; flex-direction: column; gap: 6px; }
-    .outer-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .outer-row.chief-row { grid-template-columns: 1fr; }
-    #outer-jobs .map-card { background: linear-gradient(#eef7e6, #dcedc8); }
-    #outer-jobs .map-card.chief { background: #fff9c4; border-color: #fbc02d; }
+    /* ===== 演員區（9員）：3列 x 3格 ===== */
+    .actor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
 
-    /* ===== 704 教室俯視圖：固定四區（A/B/C/D） ===== */
-    .zone { margin-bottom: 6px; }
-    .zone:last-child { margin-bottom: 0; }
+    .map-card[data-role="流浪小孩"]   { background: #eef7e6; }
+    .map-card[data-role="小孩隨扈"]   { background: #e0f2f1; }
+    .map-card[data-role="紅色小矮人"] { background: #ffebee; border-color: #e53935; }
+    .map-card[data-role="黃色小矮人"] { background: #fffde7; border-color: #fbc02d; }
+    .map-card[data-role="藍色小矮人"] { background: #e3f2fd; border-color: #1e88e5; }
+    .map-card[data-role="粉紅小矮人"] { background: #fce4ec; border-color: #ec407a; }
+    .map-card[data-role="皇后"]       { background: #f3e5f5; border-color: #7b1fa2; }
+    .map-card[data-role="白雪公主"]   { background: #fff8e1; border-color: #ff8f00; }
+    .map-card[data-role="青蘋果"]     { background: #dcedc8; border-color: #558b2f; }
+
+    /* ===== 舞者區（16員）：A組 8員 + B組 8員 ===== */
+    .zone {
+      margin-bottom: 8px;
+    }
+    .zone:last-child {
+      margin-bottom: 0;
+    }
+
     .zone-label {
       display: inline-block;
       font-weight: bold;
-      font-size: 0.7rem;
-      background: var(--leaf-1);
+      font-size: 0.72rem;
+      background: var(--moss-mid);
       color: #fff;
       border: 2px solid var(--border-color);
       border-radius: 8px;
-      padding: 1px 8px;
-      margin-bottom: 4px;
+      padding: 1px 9px;
+      margin-bottom: 5px;
     }
-    .zone-row {
-      display: grid;
-      gap: 6px;
-    }
-    .zone-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .zone-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
 
-    .zone-b .map-card[data-title="黑板"] { background: #424242; }
-    .zone-b .map-card[data-title="黑板"] .map-title { color: #fff; }
-    .zone-a .map-card[data-title="內掃監督"] { background: #fff9c4; border-color: #fbc02d; }
-    .zone-a .map-card[data-title="智窗"], .zone-a .map-card[data-title="慧窗"] { background: #bbdefb; }
-    .zone-b .map-card[data-title="給呂賽鴿"] { background: #c8e6c9; }
-    .zone-b .map-card[data-title="給愛麗絲"] { background: #d7ccc8; }
-    .zone-d .map-card[data-title="陽台"] { background: #c8e6c9; }
-    .zone-d .map-card[data-title="洗手台"] { background: #b2ebf2; }
-    .zone-d .map-card[data-title="公用餐具"] { background: #ffe0b2; }
+    .zone-b .zone-label {
+      background: #388e3c;
+    }
+
+    .dancer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .zone-a .map-card {
+      background: linear-gradient(180deg, #f1f8e9, #e4f3d5);
+    }
+
+    .zone-b .map-card {
+      background: linear-gradient(180deg, #e8f5e9, #d5ecd8);
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🌱 文化國中704班<br>日常環境教育地圖 🌱</h1>
+    <h1>🍏 青蘋果樂園音樂劇 🎭</h1>
     <div class="auth-panel">
       <span class="status-text" id="lock-status">🔒 瀏覽模式（實時同步中）</span>
       <button class="btn" onclick="toggleEdit()">輸入編輯密碼</button>
@@ -243,18 +325,34 @@
   </header>
 
   <div class="section-box">
-    <div class="section-title">🪑 待分派學員區</div>
-    <div class="bench-area" id="bench-area" onclick="returnToBench()"></div>
+    <div class="section-title">
+      <span>🌱 待分派學員區（可拖曳或點選）</span>
+      <span class="count-badge" id="bench-count">剩餘 25 人</span>
+    </div>
+    <div
+      class="bench-area"
+      id="bench-area"
+      onclick="returnToBench()"
+      ondragover="handleDragOver(event, this)"
+      ondragleave="handleDragLeave(this)"
+      ondrop="handleDropOnBench(event, this)"
+    ></div>
   </div>
 
   <div class="section-box">
-    <div class="section-title">🌲 環境教育704外掃區</div>
-    <div id="outer-jobs"></div>
+    <div class="section-title">
+      <span>🎭 演員區</span>
+      <span class="count-badge">9 員</span>
+    </div>
+    <div class="actor-grid" id="actor-jobs"></div>
   </div>
 
   <div class="section-box">
-    <div class="section-title">🏫 教室內掃區 </div>
-    <div id="inner-jobs"></div>
+    <div class="section-title">
+      <span>💃 舞者區</span>
+      <span class="count-badge">16 員</span>
+    </div>
+    <div id="dancer-jobs"></div>
   </div>
 
   <script>
@@ -272,14 +370,16 @@
     let dbRef = null;
     try {
       firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database().ref('704_env_map');
+      dbRef = firebase.database().ref('green_apple_musical');
     } catch (e) {
       console.log("Firebase 尚未正確設定連線");
     }
 
     let isEditable = false;
     let selectedStudentEl = null;
+    let draggedStudentEl = null;
 
+    // 保留原名單（共 25 位同學）
     const defaultStudents = [
       { id: "01", name: "01李岱臻", gender: "girl" },
       { id: "02", name: "02林永喜", gender: "girl" },
@@ -308,38 +408,44 @@
       { id: "26", name: "26鍾牧辰", gender: "boy" }
     ];
 
-    // 外掃區：第一列為衛生股長（獨立一整列），其餘6員分成2列，每列3格
-    const defaultOuterJobs = [
-      { title: "衛生股長", chief: true },
-      { title: "🏪 近FamilyMart區" },
-      { title: "🚶 人行道" },
-      { title: "🍄 大同路5巷⊥大同路" },
-      { title: "🌳 大同路5巷⊥新馬路6巷" },
-      { title: "🚲 腳踏車棚" },
-      { title: "🧹 落葉清理區" }
+    // 演員區（9員）
+    const defaultActorJobs = [
+      { title: "流浪小孩", role: "流浪小孩" },
+      { title: "小孩隨扈", role: "小孩隨扈" },
+      { title: "紅色小矮人", role: "紅色小矮人" },
+      { title: "黃色小矮人", role: "黃色小矮人" },
+      { title: "藍色小矮人", role: "藍色小矮人" },
+      { title: "粉紅小矮人", role: "粉紅小矮人" },
+      { title: "皇后", role: "皇后" },
+      { title: "白雪公主", role: "白雪公主" },
+      { title: "青蘋果", role: "青蘋果" }
     ];
 
-    // 教室內掃職務：固定四區 A/B/C/D，各區由左至右排列
-    const innerZones = [
-      { key: "a", label: "A區", jobs: ["智窗", "內掃監督", "慧窗"] },
-      { key: "b", label: "B區", jobs: ["書櫃", "黑板", "讀書角", "給呂賽鴿", "給愛麗絲"] },
-      { key: "c", label: "C區", jobs: ["第五六排", "第四排", "第三排", "第二排", "第一排"] },
-      { key: "d", label: "D區", jobs: ["走廊", "公用餐具", "前後左右", "陽台", "洗手台"] }
+    // 舞者區（16員：A組 8個、B組 8個）
+    const dancerGroups = [
+      {
+        key: "a",
+        label: "A組（8員）",
+        jobs: ["A組 1", "A組 2", "A組 3", "A組 4", "A組 5", "A組 6", "A組 7", "A組 8"]
+      },
+      {
+        key: "b",
+        label: "B組（8員）",
+        jobs: ["B組 1", "B組 2", "B組 3", "B組 4", "B組 5", "B組 6", "B組 7", "B組 8"]
+      }
     ];
-    // 攤平成一維陣列，用於索引存取（idx 對應各職務在雲端資料中的位置）
-    const defaultInnerJobs = innerZones.flatMap(z => z.jobs.map(title => ({ title, zone: z.key })));
+    const defaultDancerJobs = dancerGroups.flatMap(g => g.jobs.map(title => ({ title, group: g.key })));
 
     // 頁面初始化
     function init() {
       renderBaseStructure();
+      updateBenchCount();
       if (dbRef) {
-        // 監聽雲端資料庫變更（全體即時同步）
         dbRef.on('value', (snapshot) => {
           const data = snapshot.val();
           if (data) {
             applyCloudData(data);
           } else {
-            // 資料庫若為空，寫入預設值
             saveToCloud();
           }
         });
@@ -347,8 +453,8 @@
     }
 
     function renderBaseStructure() {
-      renderOuterJobs();
-      renderInnerJobs();
+      renderActorJobs();
+      renderDancerJobs();
 
       const bench = document.getElementById('bench-area');
       bench.innerHTML = '';
@@ -357,118 +463,164 @@
         card.className = `student-card ${s.gender}`;
         card.id = `student-${s.id}`;
         card.innerText = s.name;
-        card.onclick = (e) => { e.stopPropagation(); handleStudentClick(card); };
+        card.setAttribute('draggable', 'true');
+
+        // 點選操作
+        card.onclick = (e) => {
+          e.stopPropagation();
+          handleStudentClick(card);
+        };
+
+        // 拖曳操作
+        card.ondragstart = (e) => {
+          if (!isEditable) {
+            e.preventDefault();
+            return;
+          }
+          clearSelection();
+          draggedStudentEl = card;
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', card.id);
+        };
+
+        card.ondragend = () => {
+          card.classList.remove('dragging');
+          draggedStudentEl = null;
+          document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+        };
+
         bench.appendChild(card);
       });
     }
 
-    function makeMapCard(idx, prefix, title, extraClass) {
+    function makeMapCard(idx, prefix, title, roleAttr) {
       const card = document.createElement('div');
-      card.className = `map-card ${extraClass || ''}`;
-      card.setAttribute('data-title', title);
+      card.className = 'map-card';
+      if (roleAttr) card.setAttribute('data-role', roleAttr);
       card.innerHTML = `
         <div class="map-title" id="title-${prefix}-${idx}" contenteditable="${isEditable}" onblur="saveToCloud()">${title}</div>
-        <div class="map-slot" id="slot-${prefix}-${idx}" onclick="handleSlotClick(this)"></div>
+        <div
+          class="map-slot"
+          id="slot-${prefix}-${idx}"
+          onclick="handleSlotClick(this)"
+          ondragover="handleDragOver(event, this)"
+          ondragleave="handleDragLeave(this)"
+          ondrop="handleDropOnSlot(event, this)"
+        ></div>
       `;
       return card;
     }
 
-    // 外掃區：第0筆(衛生股長)獨立一列，其餘6筆每3筆一列
-    function renderOuterJobs() {
-      const container = document.getElementById('outer-jobs');
+    // 渲染演員區（9員）
+    function renderActorJobs() {
+      const container = document.getElementById('actor-jobs');
       container.innerHTML = '';
-
-      const chiefRow = document.createElement('div');
-      chiefRow.className = 'outer-row chief-row';
-      chiefRow.appendChild(makeMapCard(0, 'outer', defaultOuterJobs[0].title, 'chief'));
-      container.appendChild(chiefRow);
-
-      const rest = defaultOuterJobs.slice(1); // 6 筆
-      for (let r = 0; r < rest.length; r += 3) {
-        const row = document.createElement('div');
-        row.className = 'outer-row';
-        rest.slice(r, r + 3).forEach((job, i) => {
-          row.appendChild(makeMapCard(r + i + 1, 'outer', job.title, ''));
-        });
-        container.appendChild(row);
-      }
+      defaultActorJobs.forEach((job, idx) => {
+        container.appendChild(makeMapCard(idx, 'actor', job.title, job.role));
+      });
     }
 
-    // 教室內掃：依 A/B/C/D 四區個別成列，每區由左至右排列
-    function renderInnerJobs() {
-      const container = document.getElementById('inner-jobs');
+    // 渲染舞者區（A組8員 + B組8員）
+    function renderDancerJobs() {
+      const container = document.getElementById('dancer-jobs');
       container.innerHTML = '';
       let globalIdx = 0;
 
-      innerZones.forEach(zone => {
+      dancerGroups.forEach(group => {
         const zoneEl = document.createElement('div');
-        zoneEl.className = `zone zone-${zone.key}`;
+        zoneEl.className = `zone zone-${group.key}`;
 
         const labelEl = document.createElement('div');
         labelEl.className = 'zone-label';
-        labelEl.innerText = zone.label;
+        labelEl.innerText = group.label;
         zoneEl.appendChild(labelEl);
 
-        const rowEl = document.createElement('div');
-        rowEl.className = `zone-row cols-${zone.jobs.length}`;
+        const gridEl = document.createElement('div');
+        gridEl.className = 'dancer-grid';
 
-        zone.jobs.forEach(title => {
-          rowEl.appendChild(makeMapCard(globalIdx, 'inner', title, ''));
+        group.jobs.forEach(title => {
+          gridEl.appendChild(makeMapCard(globalIdx, 'dancer', title, ''));
           globalIdx++;
         });
 
-        zoneEl.appendChild(rowEl);
+        zoneEl.appendChild(gridEl);
         container.appendChild(zoneEl);
       });
     }
-// 將資料儲存至 Firebase 雲端
-function saveToCloud() {
-  if (!dbRef || !isEditable) return;
 
-  const state = { assignments: {} };
-
-  defaultOuterJobs.forEach((_, idx) => {
-    const slot = document.getElementById(`slot-outer-${idx}`);
-    if (slot.children.length > 0) state.assignments[`slot-outer-${idx}`] = slot.children[0].id;
-  });
-
-  defaultInnerJobs.forEach((_, idx) => {
-    const slot = document.getElementById(`slot-inner-${idx}`);
-    if (slot.children.length > 0) state.assignments[`slot-inner-${idx}`] = slot.children[0].id;
-  });
-
-  dbRef.set(state);
-}
-
-// 讀取並渲染雲端最新資料
-function applyCloudData(data) {
-  // 1. 重置所有學員回板凳區
-  const bench = document.getElementById('bench-area');
-  defaultStudents.forEach(s => {
-    const studentEl = document.getElementById(`student-${s.id}`);
-    if (studentEl) bench.appendChild(studentEl);
-  });
-
-  // 2. 根據雲端分派學員至對應位置
-  if (data.assignments) {
-    Object.keys(data.assignments).forEach(slotId => {
-      const slot = document.getElementById(slotId);
-      const studentEl = document.getElementById(data.assignments[slotId]);
-      if (slot && studentEl) {
-        slot.appendChild(studentEl);
+    function updateBenchCount() {
+      const bench = document.getElementById('bench-area');
+      const badge = document.getElementById('bench-count');
+      if (bench && badge) {
+        badge.innerText = `剩餘 ${bench.children.length} 人`;
       }
-    });
-  }
-}
+    }
+
+    // 儲存至 Firebase 雲端
+    function saveToCloud() {
+      if (!dbRef || !isEditable) return;
+
+      const state = { assignments: {}, titles: {} };
+
+      defaultActorJobs.forEach((_, idx) => {
+        const slot = document.getElementById(`slot-actor-${idx}`);
+        const titleEl = document.getElementById(`title-actor-${idx}`);
+        if (slot && slot.children.length > 0) state.assignments[`slot-actor-${idx}`] = slot.children[0].id;
+        if (titleEl) state.titles[`title-actor-${idx}`] = titleEl.innerText;
+      });
+
+      defaultDancerJobs.forEach((_, idx) => {
+        const slot = document.getElementById(`slot-dancer-${idx}`);
+        const titleEl = document.getElementById(`title-dancer-${idx}`);
+        if (slot && slot.children.length > 0) state.assignments[`slot-dancer-${idx}`] = slot.children[0].id;
+        if (titleEl) state.titles[`title-dancer-${idx}`] = titleEl.innerText;
+      });
+
+      dbRef.set(state);
+    }
+
+    // 讀取並套用雲端資料
+    function applyCloudData(data) {
+      const bench = document.getElementById('bench-area');
+      defaultStudents.forEach(s => {
+        const studentEl = document.getElementById(`student-${s.id}`);
+        if (studentEl) bench.appendChild(studentEl);
+      });
+
+      const legacyDwarfTitles = ["小矮人 1", "小矮人 2", "小矮人 3", "小矮人 4"];
+      if (data.titles) {
+        Object.keys(data.titles).forEach(titleId => {
+          const titleEl = document.getElementById(titleId);
+          const savedTitle = data.titles[titleId];
+          if (titleEl && document.activeElement !== titleEl && !legacyDwarfTitles.includes(savedTitle)) {
+            titleEl.innerText = savedTitle;
+          }
+        });
+      }
+
+      if (data.assignments) {
+        Object.keys(data.assignments).forEach(slotId => {
+          const slot = document.getElementById(slotId);
+          const studentEl = document.getElementById(data.assignments[slotId]);
+          if (slot && studentEl) {
+            slot.appendChild(studentEl);
+          }
+        });
+      }
+
+      updateBenchCount();
+    }
+
     // 解鎖密碼機制
     function toggleEdit() {
       if (!isEditable) {
         const pwd = prompt("請輸入編輯密碼：");
         if (pwd === "clean183") {
           isEditable = true;
-          document.getElementById('lock-status').innerText = "🔓 編輯模式已解鎖（變更將實時同步至所有人）";
+          document.getElementById('lock-status').innerText = "🔓 編輯模式已解鎖（變更將實時同步）";
           document.querySelectorAll('.map-title').forEach(el => el.setAttribute('contenteditable', 'true'));
-          alert("驗證成功！點擊學員與格子即可進行排班作業。");
+          alert("驗證成功！可直接拖曳學員，或點擊學員與格子進行角色分配。");
         } else if (pwd !== null) {
           alert("密碼是班導的身高！");
         }
@@ -480,9 +632,57 @@ function applyCloudData(data) {
       }
     }
 
+    // ===== 拖曳事件處理 =====
+    function handleDragOver(e, targetEl) {
+      if (!isEditable || !draggedStudentEl) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      targetEl.classList.add('drag-over');
+    }
+
+    function handleDragLeave(targetEl) {
+      targetEl.classList.remove('drag-over');
+    }
+
+    function handleDropOnSlot(e, slotEl) {
+      e.preventDefault();
+      slotEl.classList.remove('drag-over');
+      if (!isEditable || !draggedStudentEl) return;
+
+      const sourceParent = draggedStudentEl.parentElement;
+      if (sourceParent === slotEl) return;
+
+      if (slotEl.children.length > 0) {
+        const existingStudent = slotEl.children[0];
+        if (sourceParent && sourceParent.classList.contains('map-slot')) {
+          sourceParent.appendChild(existingStudent);
+        } else {
+          document.getElementById('bench-area').appendChild(existingStudent);
+        }
+      }
+
+      slotEl.appendChild(draggedStudentEl);
+      updateBenchCount();
+      saveToCloud();
+    }
+
+    function handleDropOnBench(e, benchEl) {
+      e.preventDefault();
+      benchEl.classList.remove('drag-over');
+      if (!isEditable || !draggedStudentEl) return;
+
+      benchEl.appendChild(draggedStudentEl);
+      updateBenchCount();
+      saveToCloud();
+    }
+
+    // ===== 點選事件處理 =====
     function handleStudentClick(cardEl) {
       if (!isEditable) return;
-      if (selectedStudentEl === cardEl) { clearSelection(); return; }
+      if (selectedStudentEl === cardEl) {
+        clearSelection();
+        return;
+      }
       clearSelection();
       selectedStudentEl = cardEl;
       cardEl.classList.add('selected');
@@ -491,12 +691,16 @@ function applyCloudData(data) {
     function handleSlotClick(slotEl) {
       if (!isEditable) return;
       if (selectedStudentEl) {
-        if (slotEl.children.length > 0) document.getElementById('bench-area').appendChild(slotEl.children[0]);
+        if (slotEl.children.length > 0 && slotEl.children[0] !== selectedStudentEl) {
+          document.getElementById('bench-area').appendChild(slotEl.children[0]);
+        }
         slotEl.appendChild(selectedStudentEl);
         clearSelection();
+        updateBenchCount();
         saveToCloud();
       } else if (slotEl.children.length > 0) {
         document.getElementById('bench-area').appendChild(slotEl.children[0]);
+        updateBenchCount();
         saveToCloud();
       }
     }
@@ -505,6 +709,7 @@ function applyCloudData(data) {
       if (!isEditable || !selectedStudentEl) return;
       document.getElementById('bench-area').appendChild(selectedStudentEl);
       clearSelection();
+      updateBenchCount();
       saveToCloud();
     }
 
