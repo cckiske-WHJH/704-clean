@@ -20,7 +20,7 @@
       background-image:
         radial-gradient(ellipse at 20% 15%, rgba(255,250,205,.32) 0%, transparent 48%),
         radial-gradient(ellipse at 80% 30%, rgba(220,248,175,.26) 0%, transparent 45%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='30' cy='34' r='20' fill='%234d8542' fill-opacity='.45'/%3E%3Ccircle cx='110' cy='102' r='22' fill='%232c5729' fill-opacity='.45'/%3E%3Cpath d='M26 48 Q26 35 33 29' stroke='%239ccc65' stroke-width='2' fill='none'/%3E%3Cpath d='M33 29 C40 25 44 30 38 35 C34 37 32 33 33 29Z' fill='%23aed581'/%3E%3Cg transform='translate(102,32)'%3E%3Ccircle cy='-6' r='4' fill='%23fff'/%3E%3Ccircle cx='5.7' cy='-1.8' r='4' fill='%23fff'/%3E%3Ccircle cx='3.5' cy='4.8' r='4' fill='%23fff'/%3E%3Ccircle cx='-3.5' cy='4.8' r='4' fill='%23fff'/%3E%3Ccircle cx='-5.7' cy='-1.8' r='4' fill='%23fff'/%3E%3Ccircle r='3' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(38,104) scale(.85)'%3E%3Ccircle cy='-6' r='4' fill='%23fff59d'/%3E%3Ccircle cx='5.7' cy='-1.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='3.5' cy='4.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='-3.5' cy='4.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='-5.7' cy='-1.8' r='4' fill='%23fff59d'/%3E%3Ccircle r='3' fill='%23ff8f00'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='30' cy='34' r='20' fill='%234d8542' fill-opacity='.45'/%3E%3Ccircle cx='110' cy='102' r='22' fill='%232c5729' fill-opacity='.45'/%3E%3Cpath d='M26 48 Q26 35 33 29' stroke='%239ccc65' stroke-width='2' fill='none'/%3E%3Cpath d='M33 29 C40 25 44 30 38 35 C34 37 32 33 33 29Z' fill='%23aed581'/%3E%3Cg transform='translate(102,32)'%3E%3Ccircle cy='-6' r='4' fill='%23fff'/%3E%3Ccircle cx='5.7' cy='-1.8' r='4' fill='%23fff'/%3E%3Ccircle cx='3.5' cy='4.8' r='4' fill='%23fff'/%3E%3Ccircle cx='-3.5' cy='4.8' r='4' fill='%23fff'/%3E%3Ccircle cx='-5.7' cy='-1.8' r='4' fill='%23fff'/%3E%3Ccircle r='3' fill='%23ffca28'/%3E%3C/g%3E%3Cg transform='translate(38,104) scale(.85)'%3E%3Ccircle cy='-6' r='4' fill='%23fff59d'/%3E%3Ccircle cx='5.7' cy='-1.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='3.5' cy='4.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='-3.5' cy='4.8' r='4' fill='%23fff59d'/%3E%3Ccircle cx='-5.7' cy='-1.8' r='4' fill='%23fff59d'/%3E%3Ccircle r='3' fill='%23ff8f00'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(165deg, #4f8a42 0%, #376832 50%, #284e26 100%);
       background-attachment: fixed;
     }
@@ -56,7 +56,7 @@
     .map-slot .student-card { width: 100%; min-height: 26px; font-size: .68rem; }
     .actor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .map-card[data-role="流浪小孩"]   { background: #eef7e6; }
-    .map-card[data-role="日之神"]   { background: #e0f2f1; }
+    .map-card[data-role="日之神"]     { background: #fff3e0; border-color: #fb8c00; }
     .map-card[data-role="紅色小矮人"] { background: #ffebee; border-color: #e53935; }
     .map-card[data-role="黃色小矮人"] { background: #fffde7; border-color: #fbc02d; }
     .map-card[data-role="藍色小矮人"] { background: #e3f2fd; border-color: #1e88e5; }
@@ -65,7 +65,7 @@
     .map-card[data-role="白雪公主"]   { background: #fff8e1; border-color: #ff8f00; }
     .map-card[data-role="青蘋果"]     { background: #dcedc8; border-color: #558b2f; }
     .map-card[data-role="紅蘋果"]     { background: #ffcdd2; border-color: #c62828; }
-    .map-card[data-role="月之神"]     { background: #ede7f6; border-color: #5e35b1; }
+    .map-card[data-role="月之神"]     { background: #e8eaf6; border-color: #3949ab; }
     .zone { margin-bottom: 8px; }
     .zone:last-child { margin-bottom: 0; }
     .zone-label { display: inline-block; font-weight: bold; font-size: .72rem; background: #558b2f; color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 1px 9px; margin-bottom: 5px; }
@@ -264,7 +264,7 @@
     function toggleEdit() {
       if (!isEditable) {
         const pwd = prompt("請輸入編輯密碼：");
-        if (pwd === "apple183") {
+        if (pwd === "clean183") {
           isEditable = true;
           document.getElementById("lock-status").textContent = "🔓 編輯模式已解鎖（變更將實時同步）";
           document.querySelectorAll(".map-title").forEach(el => el.contentEditable = "true");
@@ -288,11 +288,14 @@
 
     function applyCloudData(data) {
       const bench = document.getElementById("bench-area");
+      const legacyTitles = ["小孩隨扈", "引路者"];
       students.forEach(s => { const el = document.getElementById(`student-${s.id}`); if (el) bench.appendChild(el); });
       if (data.titles) {
         Object.keys(data.titles).forEach(id => {
           const el = document.getElementById(id), val = data.titles[id];
-          if (el && document.activeElement !== el && !/^小矮人 \d+$/.test(val) && !/^[AB]組 \d+$/.test(val)) el.textContent = val;
+          if (el && document.activeElement !== el && !legacyTitles.includes(val) && !/^小矮人 \d+$/.test(val) && !/^[AB]組 \d+$/.test(val)) {
+            el.textContent = val;
+          }
         });
       }
       if (data.assignments) {
